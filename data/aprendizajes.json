@@ -1,0 +1,23 @@
+{
+  "resumen": "El canal muestra una tracción inicial prometedora impulsada por efemérides de alcance global sobre ciencia y grandes obras de ingeniería, destacando especialmente el formato 'dato_sorprendente'. Los videos más exitosos alcanzaron una retención de entre el 68% y el 81%, mientras que las efemérides muy locales o de formato 'numeros' tuvieron menor rendimiento en visualizaciones por día y retención.",
+  "aprendizajes": [
+    "Priorizar el formato 'dato_sorprendente', ya que ocupa los primeros puestos en velocidad de reproducciones por día y sostiene la retención por encima del 68%.",
+    "Los temas globales de ciencia, tecnología y grandes hitos mundiales (como el Concorde o el Canal de Suez) atraen sensiblemente más tráfico diario que las efemérides locales.",
+    "Revisar o reestructurar el formato 'numeros', que obtuvo la retención promedio más baja del periodo (36%).",
+    "Los títulos que insinúan secretos o datos reveladores ('El secreto del...', 'El último vuelo...') generan mejor tasa de clics y velocidad inicial."
+  ],
+  "formatos_ganadores": [
+    "dato_sorprendente",
+    "consecuencias"
+  ],
+  "formatos_a_evitar": [
+    "numeros"
+  ],
+  "regiones_o_temas_a_priorizar": [
+    "global",
+    "ciencia"
+  ],
+  "experimento_de_la_semana": "Probar un Short con formato 'dato_sorprendente' enfocado en un descubrimiento científico o avance tecnológico global, combinando un gancho visual en los primeros 3 segundos y una pregunta intrigante en el título.",
+  "confianza": "media",
+  "fecha": "2026-11-30T10:06:48"
+}
