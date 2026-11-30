@@ -132,8 +132,8 @@ def elegir_formato(formatos: list) -> dict:
     a = aprendizajes()
     evitar = set(a.get("formatos_a_evitar", []))
     ganadores = set(a.get("formatos_ganadores", []))
-    candidatos = [f for f in formatos if f["nombre"] not in ultimos and f["nombre"] not in evitar] or formatos
-    pesos = [3 if f["nombre"] in ganadores else 1 for f in candidatos]
+    candidatos = [f for f in formatos if f["nombre"] not in ultimos] or formatos
+    pesos = [3 if f["nombre"] in ganadores else (0.3 if f["nombre"] in evitar else 1) for f in candidatos]  # con pocos datos no se descarta un formato: pesa menos
     return random.choices(candidatos, weights=pesos, k=1)[0]
 
 

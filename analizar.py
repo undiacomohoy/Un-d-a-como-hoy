@@ -40,6 +40,14 @@ def main():
         v["ambito"] = h.get("ambito") or (estado.clasificar_ambito({"nombre": h.get("leyenda", "")}) if h else "")
         v["cierre"] = h.get("cierre", "") or ("comentarios" if h else "")
     stats["videos"].sort(key=lambda v: v.get("vistas_por_dia") or 0, reverse=True)
+    # separamos: los videos de menos de 3 días no permiten concluir, y los homenajes se miden aparte
+    todos = list(stats["videos"])
+    homenajes = [v for v in todos if v.get("tema") == "homenaje" or v.get("cierre") == "solemne"]
+    nuevos = [v for v in todos if v not in homenajes and (v.get("dias_publicado") or 0) < 3]
+    stats["videos"] = [v for v in todos if v not in homenajes and v not in nuevos]
+    stats["videos_nuevos"] = nuevos
+    stats["homenajes"] = homenajes
+    stats["experimento_anterior"] = estado.aprendizajes().get("experimento_de_la_semana", "")
 
     equipo = Equipo(config)
     resultado = equipo.analizar(stats, estado.historial(), estado.aprendizajes())
@@ -54,6 +62,19 @@ def main():
               f"**Suscriptores:** {stats['suscriptores']}  ·  **Vistas totales:** {stats['vistas_totales']}  ·  "
               f"**Videos:** {stats['videos_totales']}", "", resultado.get("resumen", ""), "", "## Aprendizajes"]
     lineas += [f"- {a}" for a in resultado.get("aprendizajes", [])]
+    if resultado.get("resultado_experimento_anterior"):
+        lineas += ["", f"**Resultado del experimento anterior:** {resultado['resultado_experimento_anterior']}"]
+    if resultado.get("mezcla_semanal"):
+        lineas += ["", f"**Mezcla recomendada para la semana:** {resultado['mezcla_semanal']}"]
+    if resultado.get("titulos_que_funcionan"):
+        lineas += ["", f"**Títulos que funcionan:** " + " · ".join(resultado["titulos_que_funcionan"])]
+    if resultado.get("titulos_que_evitar"):
+        lineas += ["", f"**Títulos a evitar:** " + " · ".join(resultado["titulos_que_evitar"])]
+    if resultado.get("notas_homenajes"):
+        lineas += ["", f"**Homenajes:** {resultado['notas_homenajes']}"]
+    if stats["videos_nuevos"]:
+        lineas += ["", "**Videos nuevos (todavía sin conclusión):** " + "; ".join(
+            f"{v.get('titulo', v['video'])[:40]} ({v.get('views', 0)} vistas en {v.get('dias_publicado') or '-'} d)" for v in stats["videos_nuevos"])]
     lineas += ["", f"**Experimento de la semana:** {resultado.get('experimento_de_la_semana', '')}", "",
                "## Top videos (últimos 28 días, ordenados por vistas por día)", "",
                "| Video | Vistas | Días | Vistas/día | % visto | Subs | Formato | Tema | Ámbito | Cierre |",

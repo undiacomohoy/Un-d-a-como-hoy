@@ -1,0 +1,121 @@
+# ============================================================
+#  CONFIGURACIÓN DEL CANAL "Un Día Como Hoy" (efemérides)
+# ============================================================
+
+github:
+  repositorio: "undiacomohoy/Un-d-a-como-hoy"   # PENDIENTE: usuario/repositorio, ej: "miusuario/un-dia-como-hoy"
+
+canal:
+  nombre: "Un Día Como Hoy"
+  serie: "Lo que pasó un día como hoy en la historia"
+  idioma: "es"
+  acento: "rioplatense neutro"            # tono del narrador: "neutro latino", "rioplatense", etc.
+  tono: "enérgico, entusiasta y dinámico, como alguien que se muere de ganas de contarte un hecho de la historia y por qué se recuerda hoy"
+  cierre_fijo: "Esto pasó un día como hoy. ¿Qué otra fecha querés que contemos? Dejala en los comentarios."
+  cierre_alterno: "Esto pasó un día como hoy. Seguinos y mañana te cuento otra."   # prueba A/B: días impares
+
+video:
+  duracion_objetivo_seg: 55               # Shorts: ideal 40–60 s
+  escenas: 7                              # cantidad de imágenes por video
+  ancho: 1080
+  alto: 1920
+  fps: 30
+  fuente_subtitulos: "Arial"              # en Windows existe; en Mac usá "Helvetica"
+  tamano_subtitulos: 86
+  musica_volumen: 0.12                    # 0.0 = sin música; poné mp3 en assets/musica/
+
+estilo_visual: >
+  fotografía cinematográfica, composición vertical 9:16, sin texto, sin letras, sin marcas de agua
+
+# Estilo según el tema: el director visual elige uno según de qué trata el hecho.
+estilos_por_tema:
+  historia: "cinematic documentary photograph look, warm amber, ochre and deep brown palette, soft golden light, subtle film grain, painterly depth"
+  ciencia: "clean cinematic photograph, deep blue and teal palette, cool crisp light with a subtle glow, modern and precise"
+  deporte: "vibrant cinematic photograph, saturated greens, bright sky blue and white, dynamic natural light, high contrast"
+  cultura: "rich cinematic photograph with intense jewel tones, magenta, deep violet and gold, theatrical stage lighting, moody atmosphere"
+  homenaje: "calm respectful cinematic photograph, soft blue-gray dusk palette with one warm candle-like light accent, quiet and dignified"
+
+# Configuración 100% GRATIS por defecto. Las opciones pagas quedan disponibles por si algún día las querés.
+modelos:
+  # --- Cerebro de los agentes ---
+  proveedor_texto: "gemini"               # "gemini" (GRATIS) o "claude" (pago)
+  gemini_texto:                           # se prueban en orden; si uno llega al límite diario, pasa al otro
+    - "gemini-3.8-flash"
+    - "gemini-3.6-flash"
+    - "gemini-3.5-flash-lite"
+  claude: "claude-sonnet-5-5"
+
+  # --- Imágenes ---
+  proveedor_imagenes: "cloudflare"        # "cloudflare" (GRATIS), "gemini" o "openai" (pagos)
+  cloudflare_modelos:                     # se prueban en orden
+    - "@cf/black-forest-labs/flux-2-klein-4b"   # mejor calidad, vertical
+    - "@cf/black-forest-labs/flux-1-schnell"    # respaldo, cuadrada
+  cloudflare_ancho: 720
+  cloudflare_alto: 1280
+  gemini_imagenes: "gemini-nano-banana-2.1"
+  gemini_imagen_tamano: "1K"
+  imagenes: "gpt-image-1"
+  imagen_tamano: "1024x1536"
+  imagen_calidad: "medium"
+
+voz:
+  proveedor: "gemini"                     # "gemini" (GRATIS con límite diario), "edge" (GRATIS) o "elevenlabs" (pago)
+  respaldo: "edge"                        # si Gemini llega al límite, el video entero se narra con esta
+  gemini_modelo: "gemini-3.8-flash-tts"
+  gemini_voz: "Kore"                      # probá también: Puck, Zephyr, Sulafat, Achird
+  gemini_estilo: "energetic, enthusiastic and lively storyteller, expressive intonation, upbeat dynamic pace, like telling an exciting story to a friend"
+  velocidad: 1.15                         # acelera la narración sin cambiar el tono (1.0 = normal)
+  pausa_gemini_seg: 21                    # espera entre escenas para no pasar el límite gratuito por minuto
+  edge_voz: "es-AR-TomasNeural"           # voz gratis (Microsoft). Otras: es-MX-JorgeNeural, es-ES-AlvaroNeural
+  elevenlabs_voice_id: ""
+  elevenlabs_modelo: "eleven_multilingual_v2"
+
+youtube:
+  privacidad: "public"                     # "public" (automático), "unlisted" (revisás antes) o "private"
+  categoria_id: "27"                      # 27 = Educación (24 = Entretenimiento)
+  contenido_sintetico: true               # declara que el video usa IA (recomendado)
+  apto_para_ninos: false
+  subir: true                             # false = solo genera el video, no lo sube
+
+produccion:
+  videos_por_ejecucion: 1
+  reintentos_guion: 5                     # si el revisor rechaza, cuántas veces reescribe
+  minimo_leyendas_en_cola: 8              # si quedan menos, el Curador agrega nuevas
+  leyendas_por_curaduria: 15
+  revisar_imagenes: false                 # gasta mucha cuota de Gemini; las pruebas de la PC la prenden con REVISAR_IMAGENES=1
+
+# Formatos que rotan para que el canal no sea repetitivo (YouTube no monetiza contenido "en serie").
+# El Analista aprende cuáles funcionan mejor y se priorizan.
+formatos:
+  - nombre: "cronica"
+    instrucciones: "Contá el hecho como una crónica del día: cómo empezó esa mañana, qué ocurrió y qué cambió desde entonces."
+  - nombre: "dato_sorprendente"
+    instrucciones: "Abrí con el dato más insólito del hecho y después explicá el contexto que lo hace posible."
+  - nombre: "antes_y_despues"
+    instrucciones: "Mostrá cómo era el mundo el día anterior y cómo cambió a partir de ese día."
+  - nombre: "mirada_de_epoca"
+    instrucciones: "Contalo ubicando al espectador en la época: cómo era el lugar y el clima de ese momento, usando SOLO lo que dice la ficha. No inventes testigos, recuerdos ni personas presentes que la ficha no mencione."
+  - nombre: "numeros"
+    instrucciones: "Estructuralo en tres números clave (años, distancias, personas, días) que dimensionan el hecho."
+  - nombre: "consecuencias"
+    instrucciones: "Contá qué pasó ese día y las tres consecuencias que todavía se notan hoy."
+
+# Recopilación semanal (video largo horizontal con los Shorts de la semana: suma horas de reproducción)
+recopilacion:
+  activa: true
+  dias: 7                                 # junta los videos de los últimos N días
+  minimo_videos: 4
+  privacidad: "public"
+
+# Modo solemne: se activa solo cuando el tema es un fallecimiento, una tragedia o un homenaje
+modo_solemne:
+  palabras_clave: ["muerte", "fallecimiento", "falleció", "murió", "tragedia", "terremoto", "atentado", "masacre", "naufragio", "desaparecidos", "genocidio", "homenaje", "duelo", "víctimas", "en memoria", "aniversario de la muerte"]
+  tono: "sereno, sobrio y respetuoso, con voz baja y pausada"
+  cierre: "Un día como hoy, lo recordamos con respeto."
+  voz_estilo: "solemn, calm and respectful voice, low and gentle tone, slow measured pace with soft pauses, quiet sadness, never cheerful, never upbeat, no excitement"
+  velocidad: 0.95
+  instrucciones_investigacion: "MODO SOLEMNE: es un tema de luto o de homenaje. Si la leyenda trae 'datos_verificados', son la única verdad: usalos tal cual y no agregues cifras, causas ni fechas que no estén ahí. Si no los trae, incluí solo datos de altísima certeza (fecha, lugar, edad, hecho central) y omití causas médicas, cifras y detalles dudosos. En 'dato_gancho' NO pongas un dato curioso: poné el hecho central dicho con claridad (quién, qué, cuándo, dónde). Anotá los hechos posteriores (homenajes, decisiones oficiales) con su fecha exacta y cuántos días después ocurrieron."
+  instrucciones: "MODO SOLEMNE: este video recuerda un fallecimiento, una tragedia o un homenaje. Estas reglas anulan cualquier instrucción de energía, gancho, formato o experimento. 1) Tono sereno, sobrio y respetuoso: sin exclamaciones, sin preguntas retóricas, sin 'imaginá', sin suspenso ni dramatismo, sin humor. 2) La primera escena dice con claridad el hecho de la fecha: quién, qué pasó, cuándo (día, mes y año), dónde y la edad si corresponde. Nunca abras con una consecuencia posterior ni con un dato curioso. 3) Orden: el hecho; el contexto breve, sin morbo; la reacción y el duelo (duelo oficial, despedida, homenajes) en orden cronológico; cómo se lo recuerda hoy; cierre. 4) Usá EXCLUSIVAMENTE lo que traen la ficha y 'datos_verificados'. Cuidado con las fechas relativas: si algo ocurrió días después, decí cuántos días y cuándo; nunca 'a pocos días' si no lo dice la ficha. No inventes causas, diagnósticos, citas ni escenas. 5) Nada de clickbait ni frases grandilocuentes como 'el día que detuvo al mundo'. 6) La última escena es el cierre indicado, tal cual, sin pedir suscripción ni comentarios. 7) Frases cortas, una o dos por escena, con pausas naturales (comas y puntos). 8) Largo: 80 a 95 palabras en total."
+  instrucciones_visuales: "MODO SOLEMNE: usá siempre la categoría 'homenaje'. Imágenes sobrias de duelo y recuerdo, nunca festivas ni deportivas en acción. Mostrá símbolos, no a la persona: una persona sola, de espaldas y de lejos, llevando flores; un estadio vacío con las luces encendidas al anochecer; la bandera del país del hecho, sin texto, a media asta; velas encendidas; flores sobre el césped o ante un portón; una camiseta colgada, lisa, sin escudo, sin números y sin texto; una calle o una plaza al atardecer con luces cálidas; cielo gris azulado. Ninguna cara de frente, ningún retrato, ninguna multitud, ningún texto. Cada imagen tiene que corresponder con lo que dice ESA escena (el velatorio: flores y velas; el estadio: estadio vacío iluminado; el duelo oficial: bandera a media asta). Luz suave y cálida puntual sobre tonos azul grisáceo. Nada de colores vivos."
+  instrucciones_seo: "MODO SOLEMNE: título sobrio y respetuoso, sin exclamaciones, sin mayúsculas gritadas y sin frases de impacto ni clickbait; tiene que decir el hecho con claridad (ejemplo: 'Aniversario de la muerte de Fulano: 25 de noviembre de 2020'). Descripción sobria, sin emojis festivos y sin preguntas para que comenten. Hashtags: #Shorts y los del tema."
+  instrucciones_revision: "MODO SOLEMNE: además de lo habitual, rechazá si: la primera escena no dice con claridad el hecho de la fecha; hay tono festivo, exclamaciones, clickbait o dramatismo; el orden cronológico confunde (un hecho posterior presentado como inmediato); hay datos que no están en la ficha ni en 'datos_verificados'; hay fechas relativas imprecisas ('a pocos días') que no coinciden con la ficha. En este modo el gancho se mide por claridad y respeto, no por impacto: aprobá con puntaje de gancho >= 5. El cierre es el indicado en 'cierre_fijo'."

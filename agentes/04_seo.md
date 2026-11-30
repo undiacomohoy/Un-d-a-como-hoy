@@ -13,3 +13,5 @@ Generá:
 Respondé SOLO con JSON válido: { "titulo": "...", "descripcion": "...", "tags": ["...", "..."] }
 
 Si recibís el campo 'modo_solemne', sus instrucciones tienen prioridad sobre todo lo demás de este documento (tono, energía, estructura, gancho, formato y cierre).
+
+Si recibís "titulos_que_funcionan" o "titulos_que_evitar", copiá el patrón de los primeros (por ejemplo un gancho que insinúa un secreto o un dato revelador, o una pregunta intrigante) y evitá el de los segundos. Nunca prometas algo que el video no cuenta.

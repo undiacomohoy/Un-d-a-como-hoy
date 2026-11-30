@@ -64,6 +64,10 @@ def _revisar(png: bytes, escena: str, config: dict):
             return gemini.revisar_imagen(modelo, png, escena)
         except Exception as e:
             log.warning("  control de imagen no disponible con %s (%s)", modelo, str(e)[:80])
+            if "429" in str(e) or "RESOURCE_EXHAUSTED" in str(e):  # sin cuota: probar otro modelo con la misma clave no sirve
+                log.warning("  control de imagen apagado para este video (sin cuota); sigo sin revisar")
+                _control_apagado["si"] = True
+                return None
     log.warning("  control de imagen apagado para este video (sin cuota); sigo sin revisar")
     _control_apagado["si"] = True
     return None

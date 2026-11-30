@@ -15,3 +15,5 @@ Proponé efemérides NUEVAS para la cola:
 - "fecha" va en formato MM-DD (ej: "11-14").
 
 Respondé SOLO con JSON válido: { "leyendas": [ {"nombre": "Nombre de la efeméride (año)", "origen": "país o región donde ocurrió", "fecha": "MM-DD"} ] } Incluí exactamente la cantidad pedida. (La clave se llama "leyendas" por compatibilidad con el código: no la cambies.)
+
+Si recibís "mezcla_semanal", armá las propuestas para que respeten esa mezcla (por ejemplo, más efemérides de ciencia, tecnología y grandes hitos globales). Tienen que ser reales, verificables y con fecha de calendario clara.

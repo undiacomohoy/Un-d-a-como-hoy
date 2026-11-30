@@ -161,6 +161,10 @@ class Equipo:
         datos = {"ficha": ficha, "guion": guion, "canal": self.config["canal"]["nombre"]}
         if aprendizajes and aprendizajes.get("aprendizajes"):
             datos["aprendizajes_del_analista"] = aprendizajes["aprendizajes"]
+        if aprendizajes and not getattr(self, "solemne", False):
+            for k in ("titulos_que_funcionan", "titulos_que_evitar"):
+                if aprendizajes.get(k):
+                    datos[k] = aprendizajes[k]
         if getattr(self, "solemne", False):
             datos["modo_solemne"] = self._ms("instrucciones_seo")
         meta = self._llamar("04_seo", datos)
@@ -188,7 +192,8 @@ class Equipo:
     def curar(self, conocidas: list, aprendizajes: dict, cantidad: int) -> list:
         log.info("Curador: buscando %d leyendas nuevas", cantidad)
         r = self._llamar("07_curador", {"leyendas_existentes": conocidas, "cantidad": cantidad,
-                                         "aprendizajes": aprendizajes.get("regiones_o_temas_a_priorizar", [])},
+                                         "aprendizajes": aprendizajes.get("regiones_o_temas_a_priorizar", []),
+                                         "mezcla_semanal": aprendizajes.get("mezcla_semanal", "")},
                          max_tokens=3000)
         return r.get("leyendas", [])
 

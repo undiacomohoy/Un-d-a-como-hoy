@@ -84,7 +84,14 @@ def producir_uno(equipo: Equipo, config: dict, nombre: str, subir: bool, log) ->
     video = montaje.armar(guion["escenas"], rutas_img, audios, carpeta, config["video"])
     try:  # el flyer del día es un extra: si falla, el video sigue
         from src import flyer
-        flyer.crear(carpeta, leyenda, ficha, meta, rutas_img, getattr(equipo, "categoria_visual", ""), estado._hoy(), config)
+        fecha_flyer = estado._hoy()
+        try:  # si la efeméride tiene fecha exacta (p. ej. una rehecha), el flyer usa esa fecha y no la de hoy
+            fe = leyenda.get("fecha_exacta")
+            if fe:
+                fecha_flyer = fecha_flyer.replace(year=int(fe[:4]), month=int(fe[5:7]), day=int(fe[8:10]))
+        except Exception:
+            pass
+        flyer.crear(carpeta, leyenda, ficha, meta, rutas_img, getattr(equipo, "categoria_visual", ""), fecha_flyer, config)
     except Exception as e:
         log.warning("No se pudo armar el flyer del día: %s", str(e)[:150])
 
