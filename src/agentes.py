@@ -64,9 +64,21 @@ class Equipo:
                 time.sleep(60)
         raise RuntimeError(f"Ningún modelo de Gemini disponible ahora (límite gratuito diario?): {ultimo_error}")
 
+    def _detectar_solemne(self, leyenda: dict) -> bool:
+        """Tema de luto u homenaje (fallecimiento, tragedia): se cuenta en modo solemne."""
+        ms = self.config.get("modo_solemne") or {}
+        texto = f"{leyenda.get('nombre', '')} {leyenda.get('origen', '')}".lower()
+        return any(k in texto for k in ms.get("palabras_clave", []))
+
+    def _ms(self, clave: str) -> str:
+        return (self.config.get("modo_solemne") or {}).get(clave, "")
+
     def _cierre(self) -> str:
         """Prueba A/B del cierre: días pares, el de siempre (comentarios); días impares, el que pide seguir al canal."""
         c = self.config["canal"]
+        if getattr(self, "solemne", False):
+            self.config["_cierre_usado"] = "solemne"
+            return self._ms("cierre")
         alterno = c.get("cierre_alterno", "")
         if alterno:
             from . import estado
@@ -91,7 +103,12 @@ class Equipo:
 
     def investigar(self, leyenda: dict) -> dict:
         log.info("[1/5] Investigador: %s", leyenda["nombre"])
-        return self._llamar("01_investigador", {"leyenda": leyenda})
+        self.solemne = self._detectar_solemne(leyenda)
+        datos = {"leyenda": leyenda}
+        if self.solemne:
+            log.info("  MODO SOLEMNE activado (tema de luto u homenaje)")
+            datos["modo_solemne"] = self._ms("instrucciones_investigacion")
+        return self._llamar("01_investigador", datos)
 
     def escribir_guion(self, ficha: dict, recientes: list, correcciones: str = "",
                        formato: dict = None, aprendizajes: dict = None) -> dict:
@@ -104,6 +121,10 @@ class Equipo:
             "cantidad_escenas": v["escenas"],
             "titulos_recientes": recientes,
         }
+        if getattr(self, "solemne", False):
+            datos["canal"]["tono"] = self._ms("tono")
+            datos["modo_solemne"] = self._ms("instrucciones")
+            formato, aprendizajes = None, None  # el formato rotativo y los experimentos no aplican a un homenaje
         if formato:
             datos["formato_de_este_video"] = formato
         if aprendizajes:
@@ -122,8 +143,10 @@ class Equipo:
         datos = {"escenas": guion["escenas"], "estilo_visual": self.config["estilo_visual"],
                  "estilos_por_tema": self.config.get("estilos_por_tema", {}),
                  "tema": (ficha or {}).get("tema") or (ficha or {}).get("nombre", "")}
+        if getattr(self, "solemne", False):
+            datos["modo_solemne"] = self._ms("instrucciones_visuales")
         res = self._llamar("03_director_visual", datos)
-        self.categoria_visual = res.get("categoria", "")
+        self.categoria_visual = "homenaje" if getattr(self, "solemne", False) else res.get("categoria", "")
         log.info("  estilo visual elegido: %s", self.categoria_visual or "(por defecto)")
         prompts = res["prompts"]
         if len(prompts) != len(guion["escenas"]):
@@ -138,6 +161,8 @@ class Equipo:
         datos = {"ficha": ficha, "guion": guion, "canal": self.config["canal"]["nombre"]}
         if aprendizajes and aprendizajes.get("aprendizajes"):
             datos["aprendizajes_del_analista"] = aprendizajes["aprendizajes"]
+        if getattr(self, "solemne", False):
+            datos["modo_solemne"] = self._ms("instrucciones_seo")
         meta = self._llamar("04_seo", datos)
         meta = self._limpiar_meta(meta)
         return meta
@@ -187,4 +212,6 @@ class Equipo:
             "cierre_fijo": self._cierre(),
             "titulos_recientes": recientes,
         }
+        if getattr(self, "solemne", False):
+            datos["modo_solemne"] = self._ms("instrucciones_revision")
         return self._llamar("05_revisor", datos)

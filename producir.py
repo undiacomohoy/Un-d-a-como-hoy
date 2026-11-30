@@ -76,7 +76,11 @@ def producir_uno(equipo: Equipo, config: dict, nombre: str, subir: bool, log) ->
                     "metadata": meta, "revision": revision}, ensure_ascii=False, indent=2),
         encoding="utf-8")
     rutas_img = imagenes.ilustrar(prompts, carpeta, config, guion["escenas"])
-    audios = voz.narrar(guion["escenas"], carpeta, config["voz"])
+    cfg_voz = dict(config["voz"])
+    if getattr(equipo, "solemne", False):  # homenaje: voz grave, serena y un poco más lenta
+        cfg_voz["gemini_estilo"] = config["modo_solemne"]["voz_estilo"]
+        cfg_voz["velocidad"] = config["modo_solemne"]["velocidad"]
+    audios = voz.narrar(guion["escenas"], carpeta, cfg_voz)
     video = montaje.armar(guion["escenas"], rutas_img, audios, carpeta, config["video"])
     try:  # el flyer del día es un extra: si falla, el video sigue
         from src import flyer

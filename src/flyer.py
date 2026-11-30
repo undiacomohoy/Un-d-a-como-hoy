@@ -187,12 +187,16 @@ def _marco(d, W: int, H: int, color):
         d.regular_polygon((x, y, 17), 4, rotation=45, fill=color)
 
 
-def _texto_publicacion(fecha_txt: str, leyenda: dict, ficha: dict, meta: dict) -> str:
+def _texto_publicacion(fecha_txt: str, leyenda: dict, ficha: dict, meta: dict, solemne: bool = False) -> str:
     titulo = re.sub(r"\s*#\w+", "", meta.get("titulo") or leyenda["nombre"]).strip()
     titulo = re.sub(r"[\s.,:;·-]*\b\d{1,2} de [a-záéíóúñ]+\s*$", "", titulo, flags=re.I).strip()
     gancho = ficha.get("dato_gancho", "").strip()
     resumen = re.split(r"(?<=[.!?])\s+", ficha.get("resumen", "").strip())
     cuerpo = " ".join(resumen[:2]).strip()
+    if solemne:  # homenaje: sin preguntas ni tono festivo
+        partes = [f"🕯️ Un día como hoy, {fecha_txt}", titulo, "", gancho, cuerpo, "",
+                  "Lo recordamos con respeto.", "▶ Mirá el Short de hoy en el canal."]
+        return "\n".join(partes)
     partes = [f"📅 Un día como hoy, {fecha_txt}", titulo, "", gancho, cuerpo, "",
               "¿Lo sabías? Contanos en los comentarios 👇", "▶ Mirá el Short de hoy en el canal."]
     return "\n".join(partes)
@@ -248,7 +252,7 @@ def crear(carpeta: Path, leyenda: dict, ficha: dict, meta: dict, rutas_img: list
         txt = f"{anio}  ·  HACE {hace} AÑOS" if hace > 0 else str(anio)
         f_b = _fuente(SANS, 30)
         wb = d.textlength(txt, font=f_b) + 44
-        d.rectangle((x_der, base - 88, x_der + wb, base - 30), fill=ROJO)
+        d.rectangle((x_der, base - 88, x_der + wb, base - 30), fill=(60, 68, 86) if categoria == "homenaje" else ROJO)
         d.text((x_der + wb / 2, base - 59), txt, font=f_b, fill=CREMA, anchor="mm")
 
     # --- título y gancho
@@ -272,17 +276,20 @@ def crear(carpeta: Path, leyenda: dict, ficha: dict, meta: dict, rutas_img: list
 
     # --- pie
     d.line((74, 1236, W - 74, 1236), fill=acento, width=2)
-    d.text((74, 1282), "Seguinos y no te pierdas ninguna", font=_fuente(SANS, 26), fill=CREMA, anchor="ls")
-    d.rectangle((W - 74 - 290, 1252, W - 74, 1298), fill=ROJO)
-    d.polygon([(W - 74 - 268, 1263), (W - 74 - 268, 1287), (W - 74 - 248, 1275)], fill=CREMA)
-    d.text((W - 74 - 232, 1275), "MIRÁ EL SHORT", font=_fuente(SANS, 22), fill=CREMA, anchor="lm")
+    if categoria == "homenaje":  # homenaje: pie sobrio, sin pedir seguir ni botón
+        d.text((74, 1282), "Un día como hoy, lo recordamos con respeto.", font=_fuente(ITALICA, 28), fill=CREMA, anchor="ls")
+    else:
+        d.text((74, 1282), "Seguinos y no te pierdas ninguna", font=_fuente(SANS, 26), fill=CREMA, anchor="ls")
+        d.rectangle((W - 74 - 290, 1252, W - 74, 1298), fill=ROJO)
+        d.polygon([(W - 74 - 268, 1263), (W - 74 - 268, 1287), (W - 74 - 248, 1275)], fill=CREMA)
+        d.text((W - 74 - 232, 1275), "MIRÁ EL SHORT", font=_fuente(SANS, 22), fill=CREMA, anchor="lm")
     _marco(d, W, H, acento)
     img = img.convert("RGB")
 
     salida = carpeta / "flyer.png"
     img.save(salida)
     fecha_txt = f"{hoy.day} de {MESES[hoy.month - 1]}"
-    texto = _texto_publicacion(fecha_txt, leyenda, ficha, meta)
+    texto = _texto_publicacion(fecha_txt, leyenda, ficha, meta, categoria == "homenaje")
     (carpeta / "flyer.txt").write_text(texto, encoding="utf-8")
     try:
         from . import drive

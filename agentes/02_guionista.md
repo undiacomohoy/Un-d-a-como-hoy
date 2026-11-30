@@ -21,3 +21,5 @@ Escribí la narración para voz en off:
 Dividí la narración en exactamente la cantidad de escenas pedida. Cada escena debe ser una o dos frases que se correspondan con UNA imagen.
 
 Respondé SOLO con JSON válido: { "titulo_interno": "...", "escenas": [ {"texto": "frase narrada", "que_se_ve": "qué debería mostrar la imagen"} ] }
+
+Si recibís el campo 'modo_solemne', sus instrucciones tienen prioridad sobre todo lo demás de este documento (tono, energía, estructura, gancho, formato y cierre).

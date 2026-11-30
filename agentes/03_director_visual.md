@@ -17,3 +17,5 @@ PASO 2: para cada escena escribí un prompt en INGLÉS para un generador de imá
 - Prompts cortos y simples (máximo 45 palabras): cuanto menos detalle, menos errores.
 
 Respondé SOLO con JSON válido: { "categoria": "historia|ciencia|deporte|cultura|homenaje", "prompts": ["prompt escena 1", "..."] } (la lista debe tener exactamente la misma cantidad de elementos que escenas).
+
+Si recibís el campo 'modo_solemne', sus instrucciones tienen prioridad sobre todo lo demás de este documento (tono, energía, estructura, gancho, formato y cierre).

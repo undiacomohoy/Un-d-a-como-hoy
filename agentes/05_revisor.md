@@ -15,3 +15,5 @@ Evaluá:
 Aprobá solo si: gancho >= 7, largo OK, sin problemas de fidelidad, sin problemas de políticas y sin repetición evidente.
 
 Respondé SOLO con JSON válido: { "aprobado": true, "puntaje_gancho": 8, "problemas": ["descripción concreta de cada problema"], "correcciones": "instrucciones concretas para el guionista si no se aprueba (vacío si se aprueba)" }
+
+Si recibís el campo 'modo_solemne', sus instrucciones tienen prioridad sobre todo lo demás de este documento (tono, energía, estructura, gancho, formato y cierre).

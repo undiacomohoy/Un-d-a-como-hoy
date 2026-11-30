@@ -11,3 +11,5 @@ Generá:
 - tags: 10 a 15 tags en español (y algunos en inglés si el hecho es conocido internacionalmente). Total menor a 450 caracteres.
 
 Respondé SOLO con JSON válido: { "titulo": "...", "descripcion": "...", "tags": ["...", "..."] }
+
+Si recibís el campo 'modo_solemne', sus instrucciones tienen prioridad sobre todo lo demás de este documento (tono, energía, estructura, gancho, formato y cierre).

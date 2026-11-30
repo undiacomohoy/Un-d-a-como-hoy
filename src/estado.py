@@ -82,6 +82,12 @@ def elegir_leyenda(nombre: str = "") -> dict:
         for l in _todas():
             if l["nombre"].lower() == nombre.lower():
                 return l
+        try:
+            for a in json.loads((LEYENDAS.parent / "agenda.json").read_text(encoding="utf-8")):
+                if a["nombre"].lower() == nombre.lower():
+                    return a
+        except Exception:
+            pass
         return {"nombre": nombre, "origen": "a determinar por el investigador"}
     # 0) agenda de la reunión de pre-producción: si hay una efeméride planificada para HOY, va primero
     try:
