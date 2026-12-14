@@ -535,5 +535,33 @@
     "carpeta": "20261213_recopilacion",
     "video_id": "FWPIseM1vvU",
     "url": "https://youtube.com/watch?v=FWPIseM1vvU"
+  },
+  {
+    "categoria": "",
+    "ambito": "",
+    "cierre": "",
+    "fecha": "2026-12-14T01:06:58",
+    "tipo": "short",
+    "leyenda": "Planck presenta la teoría cuántica (1900)",
+    "formato": "consecuencias",
+    "titulo": "",
+    "estado": "rechazado",
+    "carpeta": "20261214_0056_planck-presenta-la-teoria-cuantica-1900",
+    "video_id": "",
+    "url": ""
+  },
+  {
+    "categoria": "ciencia",
+    "ambito": "global",
+    "cierre": "comentarios",
+    "fecha": "2026-12-14T01:25:19",
+    "tipo": "short",
+    "leyenda": "Planck presenta la teoría cuántica (1900)",
+    "formato": "dato_sorprendente",
+    "titulo": "El secreto de la física cuántica el 14 de diciembre #Shorts",
+    "estado": "publicado",
+    "carpeta": "20261214_0119_planck-presenta-la-teoria-cuantica-1900",
+    "video_id": "rMjQ6OlTxnw",
+    "url": "https://youtube.com/shorts/rMjQ6OlTxnw"
   }
 ]
