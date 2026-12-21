@@ -1,33 +1,35 @@
 {
-  "resumen": "El canal continúa acumulando tracción con un total de 11.038 vistas y 26 suscriptores. Los videos de tipo 'dato_sorprendente' y temáticas globales o de alto impacto (como ciencia y grandes hitos) lideran claramente las métricas de retención y vistas por día.",
+  "resumen": "El canal sigue creciendo de forma sostenida alcanzando 14.316 vistas totales y consolidando una base de 32 suscriptores. Los contenidos sobre hitos deportivos locales y grandes eventos de ciencia global destacan en vistas por día y retención.",
   "aprendizajes": [
-    "Mantener el formato 'dato_sorprendente' como prioridad para asegurar alta retención y velocidad de vistas por día.",
-    "Enfocar los títulos en revelar misterios o datos ocultos utilizando fórmulas como 'El secreto de...' u oraciones intrigantes.",
-    "Evitar o reformular el formato 'numeros', ya que consistentemente muestra menor retención promedio en comparación con otros formatos.",
-    "Priorizar temáticas de ciencia, tecnología y eventos globales por encima de efemérides estrictamente locales de bajo interés masivo.",
-    "Tratar los homenajes y lutos con total respeto bajo una categoría separada, sin utilizarlos como métrica para optimizar el formato general de entretenimiento."
+    "Mantener el formato 'dato_sorprendente' como la opción principal para maximizar la velocidad de vistas por día y la retención.",
+    "Utilizar fórmulas de título basadas en la revelación de misterios o datos ocultos, comenzando con 'El secreto de...'.",
+    "Dar prioridad a temáticas de ciencia y tecnología global, así como a grandes hitos deportivos o culturales de alto reconocimiento.",
+    "Monitorear de cerca el formato 'numeros', ya que mantiene un rendimiento dispar y menor retención en comparación con otros enfoques.",
+    "Tratar los homenajes y fechas luctuosas con un tono respetuoso y diferenciado, evaluándolos por su claridad y respeto más que por sus vistas."
   ],
   "formatos_ganadores": [
     "dato_sorprendente",
-    "consecuencias"
+    "mirada_de_epoca"
   ],
   "formatos_a_evitar": [
     "numeros"
   ],
   "regiones_o_temas_a_priorizar": [
-    "efemérides de ciencia y tecnología global"
+    "efemérides de ciencia y tecnología global",
+    "hitos deportivos y culturales de gran impacto"
   ],
   "mezcla_semanal": "3 ciencia o tecnología global, 2 hitos globales, 1 Argentina, 1 cultura",
   "titulos_que_funcionan": [
-    "El secreto del Canal de Suez el 17 de noviembre #Shorts",
-    "El último vuelo del Concorde el 26 de noviembre de 2003 #Shorts"
+    "El secreto de Argentina campeona el 18 de diciembre #Shorts",
+    "El secreto detrás del Día del Gaucho en Argentina #Shorts"
   ],
   "titulos_que_evitar": [
-    "El día que el hombre voló por primera vez el 21 de noviembre #Shorts"
+    "El día que el hombre voló por primera vez el 21 de noviembre #Shorts",
+    "El secreto del Polo Sur el 14 de diciembre #Shorts"
   ],
   "resultado_experimento_anterior": "funcionó, el short del Concorde y los datos sorprendentes globales superaron las 110 vistas por día y mantuvieron más de 68% de retención.",
-  "experimento_de_la_semana": "Probar 3 Shorts consecutivos utilizando únicamente el formato 'dato_sorprendente' con enfoque en ciencia global y midiendo si superan las 80 vistas por día.",
-  "notas_homenajes": "Los homenajes cumplieron con un tono respetuoso, destacándose el de Luis Federico Leloir con una alta retención del 98%.",
+  "experimento_de_la_semana": "Probar 3 Shorts consecutivos aplicando el formato 'mirada_de_epoca' en efemérides culturales globales y medir si superan el 65% de retención promedio.",
+  "notas_homenajes": "Los homenajes mantuvieron un tono sobrio y respetuoso, destacando especialmente el de Luis Federico Leloir con una retención sobresaliente del 98%.",
   "confianza": "media",
-  "fecha": "2026-12-07T10:07:42"
+  "fecha": "2026-12-21T17:58:50"
 }
